@@ -1,8 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import landingImage from "../../assets/endof2026_crowd.jpg";
-import SiteButton from "../common/SiteButton.astro";
-import SpotifyPlaylistButton from "./SpotifyPlaylistButton.astro";
+import SponsorCta from "./SponsorCta.astro";
 ---
 
 <section class="relative flex min-h-svh overflow-hidden bg-background-dark px-5 py-24 text-background-light">
@@ -26,35 +25,12 @@ import SpotifyPlaylistButton from "./SpotifyPlaylistButton.astro";
 
 	<div class="relative z-10 mx-auto flex min-h-[calc(100svh-12rem)] w-full max-w-5xl flex-col items-center text-center">
 		<div class="landing-main flex w-full flex-1 flex-col items-center justify-center pb-12">
-			<p class="landing-edition font-plex text-xl uppercase leading-none sm:text-2xl lg:text-[1.65rem]">
-				V Edizione - 2026
-			</p>
 			<h1 class="landing-festival-title mt-8 max-w-[20rem] font-blur text-[clamp(1.3rem,3.8vw,3.4rem)] uppercase leading-[0.92] tracking-normal sm:mt-10 sm:max-w-3xl">
 				Laveno End Of<br class="sm:hidden" /> Summer Festival
 			</h1>
-			<h2 class="landing-title mt-6 font-blur text-[clamp(3.25rem,11vw,8.25rem)] uppercase leading-[0.9] tracking-normal lg:mt-8">
-				Grazie!
-			</h2>
 
-			<SiteButton
-				href="#edizione-2026"
-				class="mt-14 px-7 sm:mt-16 lg:mt-18"
-				backgroundColor="var(--color-leof-orange-light)"
-				textColor="var(--color-background-dark)"
-				hoverBackgroundColor="var(--color-leof-orange-light)"
-				hoverTextColor="var(--color-background-dark)"
-			>
-				Rivivi il festival
-			</SiteButton>
+			<SponsorCta class="mt-12 sm:mt-14 lg:mt-16" />
 		</div>
-
-		<p class="landing-location mb-14 max-w-3xl font-plex text-sm uppercase leading-tight sm:text-base lg:text-[1.05rem]">
-			Laveno Mombello (VA), località Gaggetto
-		</p>
-	</div>
-
-	<div class="absolute bottom-0 left-1/2 z-10 mb-0 -translate-x-1/2">
-		<SpotifyPlaylistButton />
 	</div>
 </section>
 
@@ -73,12 +49,8 @@ import SpotifyPlaylistButton from "./SpotifyPlaylistButton.astro";
 		}
 
 		.landing-title {
-			font-size: clamp(3.25rem, 9vw, 7rem);
+			font-size: clamp(2.5rem, 6vw, 4.5rem);
 			margin-top: 2.5rem;
-		}
-
-		.landing-location {
-			font-size: 0.9rem;
 		}
 
 	}
@@ -99,12 +71,7 @@ import SpotifyPlaylistButton from "./SpotifyPlaylistButton.astro";
 
 		.landing-title {
 			margin-top: 2rem;
-			font-size: clamp(3rem, 7vw, 5rem);
-		}
-
-		.landing-location {
-			margin-bottom: 2.5rem;
-			font-size: 0.8rem;
+			font-size: clamp(2.25rem, 5vw, 3.5rem);
 		}
 
 	}

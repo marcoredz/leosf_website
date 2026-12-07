@@ -1,0 +1,67 @@
+---
+import SiteButton from "../common/SiteButton.astro";
+
+type Variant = "cobalt" | "white" | "outline";
+
+interface Props {
+	href: string;
+	variant?: Variant;
+	download?: boolean | string;
+	target?: "_blank" | "_self";
+	ariaLabel?: string;
+	class?: string;
+}
+
+const { href, variant = "cobalt", download, target, ariaLabel, class: className } = Astro.props;
+
+const variants: Record<
+	Variant,
+	{ bg: string; text: string; hoverBg: string; hoverText: string; border: string; hoverBorder: string }
+> = {
+	cobalt: {
+		bg: "var(--color-electric-cobalt)",
+		text: "var(--color-ceramic-white)",
+		hoverBg: "var(--color-ceramic-blue)",
+		hoverText: "var(--color-ceramic-white)",
+		border: "var(--color-electric-cobalt)",
+		hoverBorder: "var(--color-ceramic-white)",
+	},
+	white: {
+		bg: "var(--color-ceramic-white)",
+		text: "var(--color-ceramic-blue)",
+		hoverBg: "var(--color-ceramic-white)",
+		hoverText: "var(--color-electric-cobalt)",
+		border: "var(--color-ceramic-white)",
+		hoverBorder: "var(--color-ceramic-white)",
+	},
+	outline: {
+		bg: "transparent",
+		text: "currentColor",
+		hoverBg: "transparent",
+		hoverText: "currentColor",
+		border: "currentColor",
+		hoverBorder: "currentColor",
+	},
+};
+
+const v = variants[variant];
+---
+
+<SiteButton
+	href={href}
+	download={download}
+	target={target}
+	ariaLabel={ariaLabel}
+	class={className}
+	fontFamily="var(--font-satoshi)"
+	fontWeight={900}
+	padding="0.95rem 1.75rem 0.85rem"
+	backgroundColor={v.bg}
+	textColor={v.text}
+	hoverBackgroundColor={v.hoverBg}
+	hoverTextColor={v.hoverText}
+	borderColor={v.border}
+	hoverBorderColor={v.hoverBorder}
+>
+	<slot />
+</SiteButton>

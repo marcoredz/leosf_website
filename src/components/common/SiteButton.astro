@@ -6,6 +6,7 @@ interface Props {
 	target?: Target;
 	rel?: string;
 	ariaLabel?: string;
+	download?: boolean | string;
 	backgroundColor?: string;
 	textColor?: string;
 	hoverBackgroundColor?: string;
@@ -13,6 +14,10 @@ interface Props {
 	borderColor?: string;
 	hoverBorderColor?: string;
 	boxShadow?: string;
+	fontFamily?: string;
+	fontWeight?: number;
+	/** Padding CSS (es. "0.9rem 1.75rem"). Le classi px-/py- non funzionano: lo stile scoped le sovrascrive. */
+	padding?: string;
 	class?: string;
 }
 
@@ -21,6 +26,7 @@ const {
 	target,
 	rel,
 	ariaLabel,
+	download,
 	backgroundColor = "var(--color-leof-green)",
 	textColor = "var(--color-background-light)",
 	hoverBackgroundColor = backgroundColor,
@@ -28,6 +34,9 @@ const {
 	borderColor = "transparent",
 	hoverBorderColor = borderColor,
 	boxShadow = "none",
+	fontFamily = "var(--font-blur)",
+	fontWeight = 700,
+	padding = "1rem 0.75rem 0.8rem",
 	class: className,
 } = Astro.props;
 
@@ -40,6 +49,9 @@ const buttonStyle = [
 	`--site-button-border: ${borderColor}`,
 	`--site-button-hover-border: ${hoverBorderColor}`,
 	`--site-button-shadow: ${boxShadow}`,
+	`--site-button-font: ${fontFamily}`,
+	`--site-button-weight: ${fontWeight}`,
+	`--site-button-padding: ${padding}`,
 ].join("; ");
 ---
 
@@ -48,6 +60,7 @@ const buttonStyle = [
 	target={target}
 	rel={linkRel}
 	aria-label={ariaLabel}
+	download={download === true ? "" : download || undefined}
 	class:list={["site-button", className]}
 	style={buttonStyle}
 >
@@ -59,14 +72,14 @@ const buttonStyle = [
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		padding: 1rem 0.75rem 0.8rem;
+		padding: var(--site-button-padding);
 		border: 1px solid var(--site-button-border);
 		border-radius: 9999px;
 		color: var(--site-button-color);
 		background-color: var(--site-button-background);
 		box-shadow: var(--site-button-shadow);
-		font-family: var(--font-blur);
-		font-weight: 700;
+		font-family: var(--site-button-font);
+		font-weight: var(--site-button-weight);
 		font-size: clamp(1.1rem, 4.8vw, 1.55rem);
 		line-height: 0.9;
 		text-decoration: none;

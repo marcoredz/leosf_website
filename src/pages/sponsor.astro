@@ -1,0 +1,380 @@
+---
+import heroImage from "../assets/endof2026_crowd.jpg";
+import crowdImage from "../assets/crowd.jpg";
+import pitImage from "../assets/pit.jpg";
+import SiteFooter from "../components/common/SiteFooter.astro";
+import CeramicLogo from "../components/sponsor/CeramicLogo.astro";
+import DuotoneImage from "../components/sponsor/DuotoneImage.astro";
+import SponsorButton from "../components/sponsor/SponsorButton.astro";
+import SponsorHeading from "../components/sponsor/SponsorHeading.astro";
+import SponsorIcon from "../components/sponsor/SponsorIcon.astro";
+import Layout from "../layouts/Layout.astro";
+
+const deckUrl = "/docs/end-of-festival-2027-presentazione-sponsor.pdf";
+const deckFileName = "End-Of-Festival-2027-Presentazione-Sponsor.pdf";
+// Seconda presentazione (dettaglio pacchetti e benefit): quando arriva, mettere qui l'URL del PDF
+// in public/docs e il pulsante "Scopri i pacchetti" comparirà da solo.
+const packagesDeckUrl: string | null = null;
+const packagesDeckFileName = "End-Of-Festival-2027-Pacchetti-Sponsor.pdf";
+
+const contactEmail = "info@endofsummerfestival.it";
+const contactMailto = `mailto:${contactEmail}?subject=${encodeURIComponent("Partnership End Of Festival 2027")}`;
+const contacts = [
+	{ name: "Carolina Barzan", phone: "3884487282", display: "+39 388 448 7282" },
+	{ name: "Francesco Marzagora", phone: "3404251928", display: "+39 340 425 1928" },
+];
+
+const keyFacts = [
+	{ value: "3 giorni", label: "27-28-29 agosto 2027" },
+	{ value: "16.000", label: "Presenze attese" },
+	{ value: "Gratis", label: "Ingresso gratuito" },
+];
+
+const reasons = [
+	{
+		icon: "community",
+		title: "Un pubblico da incontrare",
+		text: "End Of si rivolge principalmente a un pubblico giovane, senza rinunciare a una dimensione trasversale e aperta a tutta la comunità.",
+	},
+	{
+		icon: "visibilita-cobalt",
+		title: "Una visibilità concreta",
+		text: "Il festival offre diverse occasioni per dare visibilità al tuo marchio: dai materiali di comunicazione ai canali digitali, fino alla presenza durante l'evento.",
+	},
+	{
+		icon: "esperienza-cobalt",
+		title: "Esperienze da vivere",
+		text: "Non solo logo e comunicazione: in base al livello di partnership, è possibile sviluppare attività promozionali, esperienze interattive e occasioni di incontro diretto con il pubblico.",
+	},
+	{
+		icon: "alberi",
+		title: "Un progetto che valorizza il territorio",
+		text: "Sostenere End Of significa contribuire a un'iniziativa che promuove partecipazione giovanile, cultura, socialità e valorizzazione del territorio.",
+	},
+] as const;
+
+// Formati di collaborazione (icone dell'identità 2027).
+const collaborations = [
+	{ icon: "naming", label: "Naming" },
+	{ icon: "brand-experience", label: "Brand experience" },
+	{ icon: "product-testing", label: "Product testing" },
+	{ icon: "workshop", label: "Workshop" },
+	{ icon: "community", label: "Community" },
+	{ icon: "technical", label: "Partner tecnico" },
+	{ icon: "green", label: "Green" },
+] as const;
+
+const numbers = [
+	{ value: "14.000", label: "Presenze registrate nell'edizione 2026." },
+	{ value: "16.000", label: "Presenze attese per l'edizione 2027." },
+	{ value: "3 giorni", label: "Di musica, eventi e incontri." },
+	{ value: "Ingresso gratuito", label: "Un festival aperto a tutti." },
+];
+
+const packages = [
+	{
+		name: "Bronze Partner",
+		price: "€500",
+		text: "Entra nella rete dei partner e sostieni il festival attraverso una prima opportunità di visibilità.",
+	},
+	{
+		name: "Silver Partner",
+		price: "€1.500",
+		text: "Rafforza la presenza del tuo brand e raggiungi il pubblico attraverso la comunicazione e il punto informativo del festival.",
+	},
+	{
+		name: "Gold Partner",
+		price: "€4.000",
+		text: "Porta il tuo brand all'interno del festival, con uno spazio dedicato e occasioni di incontro diretto con il pubblico.",
+	},
+	{
+		name: "Main Partner",
+		price: "€8.000",
+		text: "Diventa protagonista del festival attraverso una partnership più strutturata e un'esperienza personalizzata.",
+	},
+	{
+		name: "Title Partner",
+		price: "€15.000",
+		text: "Associa il tuo brand all'identità dell'edizione e costruisci una collaborazione di massimo livello con End Of.",
+		featured: true,
+	},
+];
+---
+
+<Layout
+	title="Sponsor | Laveno End Of Summer Festival 2027"
+	description="Diventa partner di End Of 2027 a Laveno Mombello: 3 giorni di musica e incontri a ingresso gratuito, 16.000 presenze attese, un pubblico giovane sul Lago Maggiore. Scopri i pacchetti di partnership."
+>
+	<main class="sponsor-page bg-ceramic-white font-plex text-ceramic-blue">
+		<!-- HERO -->
+		<section class="relative isolate overflow-hidden bg-ceramic-blue px-5 pb-16 pt-32 text-ceramic-white sm:px-8 sm:pb-24 sm:pt-40">
+			<DuotoneImage
+				src={heroImage}
+				alt=""
+				sizes="100vw"
+				widths={[640, 1024, 1536, 2048]}
+				loading="eager"
+				class="absolute inset-0 -z-10 opacity-45"
+			/>
+			<div class="absolute inset-0 -z-10 bg-linear-to-b from-ceramic-blue/40 via-ceramic-blue/60 to-ceramic-blue" aria-hidden="true"></div>
+
+			<div class="mx-auto w-full max-w-6xl">
+				<CeramicLogo class="w-28 sm:w-36" />
+				<p class="mt-8 font-plex text-xs uppercase tracking-[0.2em] sm:text-sm">Edizione 2027 · Partnership</p>
+				<h1 class="mt-6 max-w-4xl font-satoshi text-[clamp(2.75rem,9vw,7rem)] font-black leading-[0.92] tracking-tight">
+					Diventa Partner di&nbsp;End&nbsp;Of
+				</h1>
+				<p class="mt-6 max-w-2xl font-satoshi text-xl font-black leading-snug sm:text-3xl">
+					Le connessioni giuste fanno la differenza.
+				</p>
+
+				<div class="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+					<SponsorButton
+						href={deckUrl}
+						download={deckFileName}
+						ariaLabel="Scarica la presentazione sponsor 2027 (PDF, 8 MB)"
+					>
+						Scarica la presentazione
+					</SponsorButton>
+					<SponsorButton href={contactMailto} variant="outline">Contattaci</SponsorButton>
+				</div>
+				<p class="mt-3 font-plex text-[0.7rem] uppercase tracking-wider opacity-70">PDF · 8 MB</p>
+
+				<dl class="mt-14 grid grid-cols-1 gap-6 border-t border-ceramic-white/25 pt-8 sm:grid-cols-3">
+					{
+						keyFacts.map(({ value, label }) => (
+							<div>
+								<dt class="sr-only">{label}</dt>
+								<dd class="font-satoshi text-[clamp(2.25rem,6vw,3.75rem)] font-black leading-none">{value}</dd>
+								<dd class="mt-2 font-plex text-xs uppercase tracking-wider opacity-80 sm:text-sm">{label}</dd>
+							</div>
+						))
+					}
+				</dl>
+			</div>
+		</section>
+
+		<!-- PRESENTAZIONE -->
+		<section class="px-5 py-16 sm:px-8 sm:py-24">
+			<div class="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+				<div>
+					<SponsorHeading
+						title="Molto più di un festival"
+						subtitle="End Of Summer Festival è un progetto che mette in relazione musica, giovani, territorio e comunità."
+					/>
+					<p class="mt-5 max-w-xl text-sm leading-relaxed sm:text-base">
+						Tre giorni di eventi, incontri e condivisione, con ingresso gratuito, che trasformano il Parco Gaggetto di
+						Laveno Mombello in un punto di riferimento per migliaia di persone.
+					</p>
+					<p class="mt-5 max-w-xl text-sm leading-relaxed sm:text-base">
+						Collaborare con End Of significa entrare in contatto con un pubblico giovane e dinamico, dare visibilità al
+						proprio brand e sostenere un progetto culturale e territoriale.
+					</p>
+					<p class="mt-8 inline-flex items-center gap-3 font-plex text-xs uppercase tracking-wider sm:text-sm">
+						<SponsorIcon name="naming" class="size-6 text-electric-cobalt" />
+						Parco Gaggetto · Laveno Mombello
+					</p>
+				</div>
+				<DuotoneImage
+					src={crowdImage}
+					alt="Il pubblico del festival durante un concerto"
+					sizes="(min-width: 1024px) 50vw, 100vw"
+					class="aspect-4/5 rounded-3xl lg:aspect-square"
+				/>
+			</div>
+		</section>
+
+		<!-- PERCHÉ SOSTENERE -->
+		<section class="bg-electric-cobalt px-5 py-16 text-ceramic-white sm:px-8 sm:py-24">
+			<div class="mx-auto w-full max-w-6xl">
+				<SponsorHeading title="Perché sostenere End Of?" />
+				<ol class="mt-12 grid gap-4 sm:grid-cols-2">
+					{
+						reasons.map(({ icon, title, text }, index) => (
+							<li class="rounded-3xl bg-ceramic-blue p-7 sm:p-9">
+								<div class="flex items-start justify-between gap-4">
+									<span class="font-plex text-xs uppercase tracking-[0.18em] opacity-70">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+									<SponsorIcon name={icon} class="size-7 sm:size-8" />
+								</div>
+								<h3 class="mt-5 font-satoshi text-[clamp(1.5rem,3.5vw,2.25rem)] font-black uppercase leading-[0.98]">
+									{title}
+								</h3>
+								<p class="mt-4 font-plex text-sm leading-relaxed sm:text-base">{text}</p>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</section>
+
+		<!-- NUMERI -->
+		<section class="relative isolate overflow-hidden bg-ceramic-blue px-5 py-16 text-ceramic-white sm:px-8 sm:py-24">
+			<DuotoneImage
+				src={pitImage}
+				alt=""
+				sizes="100vw"
+				widths={[640, 1024, 1536]}
+				class="absolute inset-0 -z-10 opacity-35"
+			/>
+			<div class="absolute inset-0 -z-10 bg-ceramic-blue/50" aria-hidden="true"></div>
+			<div class="mx-auto w-full max-w-6xl">
+				<SponsorHeading title="End Of in numeri" />
+				<dl class="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+					{
+						numbers.map(({ value, label }) => (
+							<div class="border-t border-ceramic-white/40 pt-5">
+								<dt class="font-satoshi text-[clamp(2.25rem,5vw,3.5rem)] font-black uppercase leading-none">{value}</dt>
+								<dd class="mt-3 font-plex text-sm leading-relaxed sm:text-base">{label}</dd>
+							</div>
+						))
+					}
+				</dl>
+			</div>
+		</section>
+
+		<!-- PACCHETTI -->
+		<section class="px-5 py-16 sm:px-8 sm:py-24">
+			<div class="mx-auto w-full max-w-6xl">
+				<SponsorHeading
+					title="Scegli come essere parte di End Of"
+					subtitle="Abbiamo sviluppato diversi livelli di partnership per offrire alle aziende opportunità di collaborazione differenti, in base agli obiettivi e all'investimento."
+				/>
+				<ul class="mt-12 grid gap-3">
+					{
+						packages.map(({ name, price, text, featured }) => (
+							<li
+								class:list={[
+									"grid gap-3 rounded-3xl border-2 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-x-10 lg:grid-cols-[16rem_9rem_minmax(0,1fr)]",
+									featured
+										? "border-ceramic-blue bg-ceramic-blue text-ceramic-white"
+										: "border-electric-cobalt",
+								]}
+							>
+								<h3 class="font-satoshi text-[clamp(1.5rem,3.5vw,2.25rem)] font-black uppercase leading-none">{name}</h3>
+								<p
+									class:list={[
+										"font-satoshi text-3xl font-black leading-none md:row-start-1 md:col-start-2 md:text-right lg:text-left",
+										!featured && "text-electric-cobalt",
+									]}
+								>
+									{price}
+								</p>
+								<p class="font-plex text-sm leading-relaxed md:col-span-2 lg:col-span-1 lg:col-start-3 lg:row-start-1 sm:text-base">
+									{text}
+								</p>
+							</li>
+						))
+					}
+				</ul>
+
+				<p class="mt-8 max-w-3xl font-plex text-sm leading-relaxed sm:text-base">
+					Ogni partnership offre opportunità e benefit specifici, pensati per valorizzare il contributo di ciascuna
+					azienda.
+				</p>
+
+				<div class="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+					<SponsorButton
+						href={deckUrl}
+						download={deckFileName}
+						ariaLabel="Scarica la presentazione sponsor 2027 (PDF, 8 MB)"
+					>
+						Scarica la presentazione
+					</SponsorButton>
+					{
+						packagesDeckUrl && (
+							<SponsorButton
+								href={packagesDeckUrl}
+								download={packagesDeckFileName}
+								variant="outline"
+								ariaLabel="Scopri i pacchetti: scarica la presentazione di dettaglio (PDF)"
+							>
+								Scopri i pacchetti
+							</SponsorButton>
+						)
+					}
+				</div>
+				{
+					packagesDeckUrl && (
+						<p class="mt-4 max-w-xl font-plex text-sm leading-relaxed">
+							Scopri nel dettaglio i pacchetti, i benefit e tutte le opportunità di collaborazione.
+						</p>
+					)
+				}
+			</div>
+		</section>
+
+		<!-- OLTRE LA SPONSORIZZAZIONE -->
+		<section class="bg-electric-cobalt px-5 py-16 text-ceramic-white sm:px-8 sm:py-24">
+			<div class="mx-auto grid w-full max-w-6xl gap-8 lg:grid-cols-2 lg:gap-16">
+				<SponsorHeading title="Oltre la sponsorizzazione" />
+				<div class="space-y-5 font-plex text-sm leading-relaxed sm:text-base">
+					<p>Crediamo che le collaborazioni più interessanti nascano dalla condivisione di idee e obiettivi.</p>
+					<p>
+						Per questo siamo disponibili a valutare proposte di partnership personalizzate, iniziative speciali e
+						collaborazioni costruite insieme alle aziende, in base alle rispettive esigenze e possibilità.
+					</p>
+				</div>
+				<ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-2 lg:grid-cols-7" aria-label="Formati di collaborazione">
+					{
+						collaborations.map(({ icon, label }) => (
+							<li class="flex flex-col items-center gap-3 rounded-3xl border-2 border-ceramic-white/30 px-3 py-6 text-center">
+								<SponsorIcon name={icon} class="size-10 sm:size-12" />
+								<span class="font-satoshi text-sm font-black uppercase leading-tight">{label}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<!-- CONTATTI -->
+		<section class="bg-ceramic-blue px-5 py-20 text-ceramic-white sm:px-8 sm:py-28">
+			<div class="mx-auto w-full max-w-4xl text-center">
+				<h2 class="font-satoshi text-[clamp(2.25rem,7vw,4.75rem)] font-black uppercase leading-[0.95] tracking-tight">
+					Entriamo in contatto
+				</h2>
+				<p class="mx-auto mt-6 max-w-2xl font-plex text-sm leading-relaxed sm:text-base">
+					Vuoi diventare partner di End Of 2027 o conoscere meglio le opportunità di collaborazione?
+				</p>
+				<p class="mx-auto mt-3 max-w-2xl font-plex text-sm font-bold leading-relaxed sm:text-base">
+					Raccontaci la tua idea: siamo pronti a costruire nuove connessioni.
+				</p>
+
+				<div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+					<SponsorButton href={contactMailto} variant="white">Scrivici</SponsorButton>
+					<SponsorButton
+						href={deckUrl}
+						download={deckFileName}
+						variant="outline"
+						ariaLabel="Scarica la presentazione sponsor 2027 (PDF, 8 MB)"
+					>
+						Scarica la presentazione
+					</SponsorButton>
+				</div>
+
+				<address class="mt-14 grid gap-6 font-plex text-sm not-italic sm:text-base">
+					<a class="inline-flex items-center justify-center gap-3 underline-offset-4 hover:underline" href={`mailto:${contactEmail}`}>
+						<SponsorIcon name="mail" class="size-4" />
+						{contactEmail}
+					</a>
+					<ul class="grid gap-6 sm:grid-cols-2">
+						{
+							contacts.map(({ name, phone, display }) => (
+								<li class="flex flex-col gap-1">
+									<span class="font-satoshi text-lg font-black uppercase">{name}</span>
+									<a class="inline-flex items-center justify-center gap-2 underline-offset-4 hover:underline" href={`tel:+39${phone}`}>
+										<SponsorIcon name="telefono" class="size-3.5" />
+										{display}
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</address>
+			</div>
+		</section>
+		<SiteFooter />
+	</main>
+</Layout>

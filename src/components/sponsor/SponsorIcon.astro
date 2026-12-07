@@ -1,0 +1,76 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+// Tutte le icone in src/assets/icons (nomi kebab-case). Le varianti -cobalt/-blue/-white sono
+// lo stesso disegno in colori diversi: qui il colore lo decide comunque il CSS (currentColor).
+type SponsorIconName =
+	| "alberi"
+	| "associazioni-cobalt"
+	| "associazioni-white"
+	| "brand-experience"
+	| "bus"
+	| "community"
+	| "contenuti-blue"
+	| "contenuti-cobalt"
+	| "dati"
+	| "esperienza-blue"
+	| "esperienza-cobalt"
+	| "food"
+	| "green"
+	| "impatto-blue"
+	| "impatto-cobalt"
+	| "instagram"
+	| "mail"
+	| "naming"
+	| "product-testing"
+	| "riciclo"
+	| "rifiuti"
+	| "sito"
+	| "spazi"
+	| "staff"
+	| "technical"
+	| "telefono"
+	| "visibilita-blue"
+	| "visibilita-cobalt"
+	| "workshop";
+
+const icons = import.meta.glob<{ default: ImageMetadata }>("../../assets/icons/*.png", { eager: true });
+
+interface Props {
+	name: SponsorIconName;
+	/** Testo alternativo: se assente l'icona è decorativa. */
+	label?: string;
+	class?: string;
+}
+
+const { name, label, class: className } = Astro.props;
+
+// Dimensione di default solo se non ne viene passata una: due classi size-* insieme andrebbero in
+// conflitto e vincerebbe quella generata per ultima nel CSS, non quella passata.
+const hasSize = /(^|\s)(\w+:)*(size|w|h)-/.test(className ?? "");
+
+const source = icons[`../../assets/icons/${name}.png`];
+if (!source) {
+	throw new Error(`SponsorIcon: icona "${name}" non trovata in src/assets/icons`);
+}
+
+// Le icone sorgente sono PNG @4x: ne generiamo una versione leggera e le usiamo come maschera,
+// così prendono il colore del testo (currentColor) e funzionano su fondi chiari e scuri.
+const image = await getImage({ src: source.default, width: 192, format: "webp" });
+---
+
+<span
+	class:list={["sponsor-icon inline-block shrink-0 bg-current", !hasSize && "size-10", className]}
+	style={`--sponsor-icon: url("${image.src}")`}
+	role={label ? "img" : undefined}
+	aria-label={label}
+	aria-hidden={label ? undefined : "true"}
+></span>
+
+<style>
+	.sponsor-icon {
+		-webkit-mask: var(--sponsor-icon) center / contain no-repeat;
+		mask: var(--sponsor-icon) center / contain no-repeat;
+	}
+</style>
