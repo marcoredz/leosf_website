@@ -120,4 +120,10 @@
     font-family: var(--font-blur);
     font-weight: 700;
   }
+
+  /* Identità 2027: sulla pagina sponsor niente Blur, titoli in Satoshi Black. */
+  .sponsor-page :is(h1, h2, h3, h4, strong) {
+    font-family: var(--font-satoshi);
+    font-weight: 900;
+  }
 }

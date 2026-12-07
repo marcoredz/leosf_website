@@ -15,6 +15,9 @@ interface Props {
 	hoverBorderColor?: string;
 	boxShadow?: string;
 	fontFamily?: string;
+	fontWeight?: number;
+	/** Padding CSS (es. "0.9rem 1.75rem"). Le classi px-/py- non funzionano: lo stile scoped le sovrascrive. */
+	padding?: string;
 	class?: string;
 }
 
@@ -32,6 +35,8 @@ const {
 	hoverBorderColor = borderColor,
 	boxShadow = "none",
 	fontFamily = "var(--font-blur)",
+	fontWeight = 700,
+	padding = "1rem 0.75rem 0.8rem",
 	class: className,
 } = Astro.props;
 
@@ -45,6 +50,8 @@ const buttonStyle = [
 	`--site-button-hover-border: ${hoverBorderColor}`,
 	`--site-button-shadow: ${boxShadow}`,
 	`--site-button-font: ${fontFamily}`,
+	`--site-button-weight: ${fontWeight}`,
+	`--site-button-padding: ${padding}`,
 ].join("; ");
 ---
 
@@ -65,14 +72,14 @@ const buttonStyle = [
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		padding: 1rem 0.75rem 0.8rem;
+		padding: var(--site-button-padding);
 		border: 1px solid var(--site-button-border);
 		border-radius: 9999px;
 		color: var(--site-button-color);
 		background-color: var(--site-button-background);
 		box-shadow: var(--site-button-shadow);
 		font-family: var(--site-button-font);
-		font-weight: 700;
+		font-weight: var(--site-button-weight);
 		font-size: clamp(1.1rem, 4.8vw, 1.55rem);
 		line-height: 0.9;
 		text-decoration: none;

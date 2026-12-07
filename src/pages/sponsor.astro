@@ -3,9 +3,11 @@ import heroImage from "../assets/endof2026_crowd.jpg";
 import crowdImage from "../assets/crowd.jpg";
 import pitImage from "../assets/pit.jpg";
 import SiteFooter from "../components/common/SiteFooter.astro";
+import CeramicLogo from "../components/sponsor/CeramicLogo.astro";
 import DuotoneImage from "../components/sponsor/DuotoneImage.astro";
 import SponsorButton from "../components/sponsor/SponsorButton.astro";
 import SponsorHeading from "../components/sponsor/SponsorHeading.astro";
+import SponsorIcon from "../components/sponsor/SponsorIcon.astro";
 import Layout from "../layouts/Layout.astro";
 
 const deckUrl = "/docs/end-of-festival-2027-presentazione-sponsor.pdf";
@@ -30,22 +32,37 @@ const keyFacts = [
 
 const reasons = [
 	{
+		icon: "community",
 		title: "Un pubblico da incontrare",
 		text: "End Of si rivolge principalmente a un pubblico giovane, senza rinunciare a una dimensione trasversale e aperta a tutta la comunità.",
 	},
 	{
+		icon: "visibilita-cobalt",
 		title: "Una visibilità concreta",
 		text: "Il festival offre diverse occasioni per dare visibilità al tuo marchio: dai materiali di comunicazione ai canali digitali, fino alla presenza durante l'evento.",
 	},
 	{
+		icon: "esperienza-cobalt",
 		title: "Esperienze da vivere",
 		text: "Non solo logo e comunicazione: in base al livello di partnership, è possibile sviluppare attività promozionali, esperienze interattive e occasioni di incontro diretto con il pubblico.",
 	},
 	{
+		icon: "alberi",
 		title: "Un progetto che valorizza il territorio",
 		text: "Sostenere End Of significa contribuire a un'iniziativa che promuove partecipazione giovanile, cultura, socialità e valorizzazione del territorio.",
 	},
-];
+] as const;
+
+// Formati di collaborazione (icone dell'identità 2027).
+const collaborations = [
+	{ icon: "naming", label: "Naming" },
+	{ icon: "brand-experience", label: "Brand experience" },
+	{ icon: "product-testing", label: "Product testing" },
+	{ icon: "workshop", label: "Workshop" },
+	{ icon: "community", label: "Community" },
+	{ icon: "technical", label: "Partner tecnico" },
+	{ icon: "green", label: "Green" },
+] as const;
 
 const numbers = [
 	{ value: "14.000", label: "Presenze registrate nell'edizione 2026." },
@@ -102,11 +119,12 @@ const packages = [
 			<div class="absolute inset-0 -z-10 bg-linear-to-b from-ceramic-blue/40 via-ceramic-blue/60 to-ceramic-blue" aria-hidden="true"></div>
 
 			<div class="mx-auto w-full max-w-6xl">
-				<p class="font-plex text-xs uppercase tracking-[0.2em] sm:text-sm">Edizione 2027 · Partnership</p>
-				<h1 class="mt-6 max-w-4xl font-satoshi text-[clamp(2.75rem,9vw,7rem)] font-bold leading-[0.92] tracking-tight">
+				<CeramicLogo class="w-28 sm:w-36" />
+				<p class="mt-8 font-plex text-xs uppercase tracking-[0.2em] sm:text-sm">Edizione 2027 · Partnership</p>
+				<h1 class="mt-6 max-w-4xl font-satoshi text-[clamp(2.75rem,9vw,7rem)] font-black leading-[0.92] tracking-tight">
 					Diventa Partner di&nbsp;End&nbsp;Of
 				</h1>
-				<p class="mt-6 max-w-2xl font-satoshi text-xl font-bold leading-snug sm:text-3xl">
+				<p class="mt-6 max-w-2xl font-satoshi text-xl font-black leading-snug sm:text-3xl">
 					Le connessioni giuste fanno la differenza.
 				</p>
 
@@ -127,7 +145,7 @@ const packages = [
 						keyFacts.map(({ value, label }) => (
 							<div>
 								<dt class="sr-only">{label}</dt>
-								<dd class="font-satoshi text-[clamp(2.25rem,6vw,3.75rem)] font-bold leading-none">{value}</dd>
+								<dd class="font-satoshi text-[clamp(2.25rem,6vw,3.75rem)] font-black leading-none">{value}</dd>
 								<dd class="mt-2 font-plex text-xs uppercase tracking-wider opacity-80 sm:text-sm">{label}</dd>
 							</div>
 						))
@@ -152,6 +170,10 @@ const packages = [
 						Collaborare con End Of significa entrare in contatto con un pubblico giovane e dinamico, dare visibilità al
 						proprio brand e sostenere un progetto culturale e territoriale.
 					</p>
+					<p class="mt-8 inline-flex items-center gap-3 font-plex text-xs uppercase tracking-wider sm:text-sm">
+						<SponsorIcon name="naming" class="size-6 text-electric-cobalt" />
+						Parco Gaggetto · Laveno Mombello
+					</p>
 				</div>
 				<DuotoneImage
 					src={crowdImage}
@@ -168,12 +190,15 @@ const packages = [
 				<SponsorHeading title="Perché sostenere End Of?" />
 				<ol class="mt-12 grid gap-4 sm:grid-cols-2">
 					{
-						reasons.map(({ title, text }, index) => (
+						reasons.map(({ icon, title, text }, index) => (
 							<li class="rounded-3xl bg-ceramic-blue p-7 sm:p-9">
-								<span class="font-plex text-xs uppercase tracking-[0.18em] opacity-70">
-									{String(index + 1).padStart(2, "0")}
-								</span>
-								<h3 class="mt-3 font-satoshi text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold uppercase leading-[0.98]">
+								<div class="flex items-start justify-between gap-4">
+									<span class="font-plex text-xs uppercase tracking-[0.18em] opacity-70">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+									<SponsorIcon name={icon} class="size-7 sm:size-8" />
+								</div>
+								<h3 class="mt-5 font-satoshi text-[clamp(1.5rem,3.5vw,2.25rem)] font-black uppercase leading-[0.98]">
 									{title}
 								</h3>
 								<p class="mt-4 font-plex text-sm leading-relaxed sm:text-base">{text}</p>
@@ -200,7 +225,7 @@ const packages = [
 					{
 						numbers.map(({ value, label }) => (
 							<div class="border-t border-ceramic-white/40 pt-5">
-								<dt class="font-satoshi text-[clamp(2.25rem,5vw,3.5rem)] font-bold uppercase leading-none">{value}</dt>
+								<dt class="font-satoshi text-[clamp(2.25rem,5vw,3.5rem)] font-black uppercase leading-none">{value}</dt>
 								<dd class="mt-3 font-plex text-sm leading-relaxed sm:text-base">{label}</dd>
 							</div>
 						))
@@ -227,10 +252,10 @@ const packages = [
 										: "border-electric-cobalt",
 								]}
 							>
-								<h3 class="font-satoshi text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold uppercase leading-none">{name}</h3>
+								<h3 class="font-satoshi text-[clamp(1.5rem,3.5vw,2.25rem)] font-black uppercase leading-none">{name}</h3>
 								<p
 									class:list={[
-										"font-satoshi text-3xl font-bold leading-none md:row-start-1 md:col-start-2 md:text-right lg:text-left",
+										"font-satoshi text-3xl font-black leading-none md:row-start-1 md:col-start-2 md:text-right lg:text-left",
 										!featured && "text-electric-cobalt",
 									]}
 								>
@@ -291,13 +316,23 @@ const packages = [
 						collaborazioni costruite insieme alle aziende, in base alle rispettive esigenze e possibilità.
 					</p>
 				</div>
+				<ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-2 lg:grid-cols-7" aria-label="Formati di collaborazione">
+					{
+						collaborations.map(({ icon, label }) => (
+							<li class="flex flex-col items-center gap-3 rounded-3xl border-2 border-ceramic-white/30 px-3 py-6 text-center">
+								<SponsorIcon name={icon} class="size-10 sm:size-12" />
+								<span class="font-satoshi text-sm font-black uppercase leading-tight">{label}</span>
+							</li>
+						))
+					}
+				</ul>
 			</div>
 		</section>
 
 		<!-- CONTATTI -->
 		<section class="bg-ceramic-blue px-5 py-20 text-ceramic-white sm:px-8 sm:py-28">
 			<div class="mx-auto w-full max-w-4xl text-center">
-				<h2 class="font-satoshi text-[clamp(2.25rem,7vw,4.75rem)] font-bold uppercase leading-[0.95] tracking-tight">
+				<h2 class="font-satoshi text-[clamp(2.25rem,7vw,4.75rem)] font-black uppercase leading-[0.95] tracking-tight">
 					Entriamo in contatto
 				</h2>
 				<p class="mx-auto mt-6 max-w-2xl font-plex text-sm leading-relaxed sm:text-base">
@@ -320,13 +355,19 @@ const packages = [
 				</div>
 
 				<address class="mt-14 grid gap-6 font-plex text-sm not-italic sm:text-base">
-					<a class="underline-offset-4 hover:underline" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+					<a class="inline-flex items-center justify-center gap-3 underline-offset-4 hover:underline" href={`mailto:${contactEmail}`}>
+						<SponsorIcon name="mail" class="size-4" />
+						{contactEmail}
+					</a>
 					<ul class="grid gap-6 sm:grid-cols-2">
 						{
 							contacts.map(({ name, phone, display }) => (
 								<li class="flex flex-col gap-1">
-									<span class="font-satoshi text-lg font-bold uppercase">{name}</span>
-									<a class="underline-offset-4 hover:underline" href={`tel:+39${phone}`}>{display}</a>
+									<span class="font-satoshi text-lg font-black uppercase">{name}</span>
+									<a class="inline-flex items-center justify-center gap-2 underline-offset-4 hover:underline" href={`tel:+39${phone}`}>
+										<SponsorIcon name="telefono" class="size-3.5" />
+										{display}
+									</a>
 								</li>
 							))
 						}

@@ -1,0 +1,29 @@
+---
+import { getImage } from "astro:assets";
+import logo from "../../assets/ceramica/logo-ceramica.png";
+
+interface Props {
+	class?: string;
+	label?: string;
+}
+
+const { class: className, label = "End Of" } = Astro.props;
+
+// Logo "ceramica" usato come maschera: prende il colore del testo (currentColor), quindi
+// è cobalto su fondo bianco e bianco sui fondi blu senza file diversi.
+const image = await getImage({ src: logo, width: 724, format: "webp" });
+---
+
+<span
+	class:list={["ceramic-logo inline-block aspect-724/506 bg-current", className]}
+	style={`--ceramic-logo: url("${image.src}")`}
+	role="img"
+	aria-label={label}
+></span>
+
+<style>
+	.ceramic-logo {
+		-webkit-mask: var(--ceramic-logo) center / contain no-repeat;
+		mask: var(--ceramic-logo) center / contain no-repeat;
+	}
+</style>
