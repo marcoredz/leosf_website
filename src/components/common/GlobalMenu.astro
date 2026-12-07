@@ -6,6 +6,7 @@ import menuCartoonFigure from "../../assets/ui/menu-cartoon-figure.png";
 
 const menuItems = [
 	{ label: "Home", href: "/" },
+	{ label: "Sponsor 2027", href: "/sponsor", isSponsor: true },
 	{ label: "Line up 2026", href: "/lineup" },
 	{ label: "Il Festival", href: "/il-festival" },
 	{ label: "Sostenibilità", href: "/sostenibilita" },
@@ -33,8 +34,8 @@ const desktopMenuItems = menuItems.filter(({ label }) => label !== "Home");
 	<nav class="site-header-nav" aria-label="Navigazione principale">
 		<ul>
 			{
-				desktopMenuItems.map(({ label, href }) => (
-					<li>
+				desktopMenuItems.map(({ label, href, isSponsor }) => (
+					<li class:list={{ "is-sponsor": isSponsor }}>
 						<a href={href}>{label}</a>
 					</li>
 				))
@@ -98,8 +99,8 @@ const desktopMenuItems = menuItems.filter(({ label }) => label !== "Home");
 
 	<ul class="site-menu-list">
 		{
-			menuItems.map(({ label, href }) => (
-				<li>
+			menuItems.map(({ label, href, isSponsor }) => (
+				<li class:list={{ "is-sponsor": isSponsor }}>
 					<a href={href} data-menu-link>
 						{label}
 					</a>
@@ -435,6 +436,10 @@ const desktopMenuItems = menuItems.filter(({ label }) => label !== "Home");
 		transition-delay: 480ms;
 	}
 
+	.site-menu.is-open .site-menu-list li:nth-child(8) a {
+		transition-delay: 530ms;
+	}
+
 	.site-menu-list a:hover {
 		color: var(--color-leof-burgundy);
 	}
@@ -508,8 +513,13 @@ const desktopMenuItems = menuItems.filter(({ label }) => label !== "Home");
 			transform: rotate(1.25deg);
 		}
 
-		.site-menu-list li:nth-child(4) {
+		.site-menu-list li:nth-child(5) {
 			--menu-card-background: var(--color-leof-green);
+		}
+
+		.site-menu-list li.is-sponsor {
+			--menu-card-background: var(--color-ceramic-blue);
+			--menu-card-color: var(--color-ceramic-white);
 		}
 
 		.site-menu-list a {
@@ -578,8 +588,13 @@ const desktopMenuItems = menuItems.filter(({ label }) => label !== "Home");
 			transform: translateY(0.12rem) rotate(1.25deg);
 		}
 
-		.site-header-nav li:nth-child(3) {
+		.site-header-nav li:nth-child(4) {
 			--menu-strip-background: var(--color-leof-green);
+		}
+
+		.site-header-nav li.is-sponsor {
+			--menu-strip-background: var(--color-ceramic-blue);
+			--menu-strip-color: var(--color-ceramic-white);
 		}
 
 		.site-header-nav a {

@@ -1,0 +1,67 @@
+---
+import SiteButton from "../common/SiteButton.astro";
+
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const highlights = [
+	{ value: "16.000", label: "Pubblico atteso" },
+	{ value: "3 giorni", label: "27-28-29 agosto 2027" },
+	{ value: "16-30", label: "Anni, il cuore del pubblico" },
+];
+---
+
+<section
+	aria-labelledby="sponsor-cta-title"
+	class:list={[
+		"relative w-full max-w-3xl overflow-hidden rounded-3xl border-2 border-electric-cobalt bg-ceramic-white px-5 py-8 text-center text-ceramic-blue shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:px-10 sm:py-10",
+		className,
+	]}
+>
+	<p class="font-plex text-xs uppercase tracking-[0.18em] text-electric-cobalt sm:text-sm">
+		Edizione 2027
+	</p>
+
+	<h2
+		id="sponsor-cta-title"
+		class="mt-4 font-satoshi font-bold text-[clamp(2rem,7vw,3.75rem)] uppercase leading-[0.92]"
+	>
+		Diventa partner di End Of
+	</h2>
+
+	<p class="mx-auto mt-5 max-w-xl font-plex text-sm leading-relaxed sm:text-base">
+		Tre giorni di musica, persone e connessioni. End Of è un'occasione per le aziende che
+		vogliono incontrare un pubblico giovane, dare visibilità al proprio brand e contribuire
+		a un progetto che valorizza il territorio.
+	</p>
+
+	<ul class="mx-auto mt-7 grid max-w-xl grid-cols-3 gap-2 sm:gap-4">
+		{
+			highlights.map(({ value, label }) => (
+				<li class="flex flex-col items-center">
+					<span class="font-satoshi font-bold text-[clamp(1.25rem,5vw,2rem)] uppercase leading-none text-electric-cobalt">
+						{value}
+					</span>
+					<span class="mt-1.5 font-plex text-[0.65rem] uppercase leading-tight sm:text-xs">
+						{label}
+					</span>
+				</li>
+			))
+		}
+	</ul>
+
+	<SiteButton
+		href="/sponsor"
+		ariaLabel="Scopri come diventare partner dell'End Of Festival 2027"
+		class="mt-8 px-7 sm:mt-9"
+		backgroundColor="var(--color-electric-cobalt)"
+		textColor="var(--color-ceramic-white)"
+		hoverBackgroundColor="var(--color-ceramic-blue)"
+		hoverTextColor="var(--color-ceramic-white)"
+	>
+		Scopri come
+	</SiteButton>
+</section>

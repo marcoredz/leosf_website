@@ -1,0 +1,36 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+	src: ImageMetadata;
+	alt: string;
+	widths?: number[];
+	sizes?: string;
+	loading?: "eager" | "lazy";
+	class?: string;
+}
+
+const {
+	src,
+	alt,
+	widths = [480, 800, 1200],
+	sizes = "(min-width: 1024px) 50vw, 100vw",
+	loading = "lazy",
+	class: className,
+} = Astro.props;
+---
+
+<!-- Effetto "ceramica": foto in scala di luminanza su fondo cobalto, come nella presentazione sponsor. -->
+<div class:list={["overflow-hidden bg-electric-cobalt", className]}>
+	<Image
+		src={src}
+		alt={alt}
+		widths={widths}
+		sizes={sizes}
+		format="avif"
+		quality={55}
+		loading={loading}
+		class="h-full w-full object-cover mix-blend-luminosity contrast-110"
+	/>
+</div>
