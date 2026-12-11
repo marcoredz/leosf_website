@@ -1,9 +1,9 @@
 {
   "name": "leof_website",
   "type": "module",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "astro dev",
